@@ -1,0 +1,369 @@
+Basic format for Date and Time
+
+Creating the table
+CREATE TABLE reaction (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_name VARCHAR(100),
+    reaction_type VARCHAR(20),
+    post_id INT,
+    created_at DATETIME,
+    location VARCHAR(100),
+    mood_level INT,
+    comment TEXT
+);
+
+Inserting the data
+INSERT INTO reaction (user_name, reaction_type, post_id, created_at, location, mood_level, comment) VALUES
+('Alice', 'like', 101, '2025-08-07 10:15:00', 'New York', 8, 'Nice post!'),
+('Bob', 'love', 102, '2025-08-06 14:20:00', 'Los Angeles', 9, 'Awesome!'),
+('Charlie', 'angry', 101, '2025-08-05 09:10:00', 'Chicago', 3, NULL),
+('Diana', 'wow', 103, '2025-08-07 08:30:00', 'Miami', 7, 'Interesting point.'),
+('Ethan', 'sad', 104, '2025-08-04 16:45:00', 'Dallas', 2, NULL),
+('Fiona', 'love', 102, '2025-08-07 12:00:00', 'Boston', 6, 'Well said.'),
+('George', 'like', 105, '2025-08-03 11:25:00', 'Seattle', 5, NULL),
+('Hannah', 'like', 106, '2025-08-07 15:50:00', 'Denver', 9, 'Completely agree!'),
+('Ian', 'angry', 107, '2025-08-06 13:15:00', 'Phoenix', 4, 'Not okay with this.'),
+('Jane', 'sad', 108, '2025-08-02 18:40:00', 'Atlanta', 1, NULL),
+('Sam', 'like', 101, '2025-08-07 10:50:00', 'New York', 8, NULL),
+('Anita', 'wow', 109, '2025-08-01 20:10:00', 'Houston', 7, NULL),
+('Brian', 'love', 110, '2025-08-07 09:05:00', 'San Francisco', 10, 'Fantastic work!'),
+('Catherine', 'like', 111, '2025-08-07 08:55:00', 'New York', 6, NULL),
+('Daniel', 'angry', 112, '2025-08-05 17:35:00', 'Chicago', 2, NULL);
+
+Table- reaction
+
+select * from reaction;
++----+-----------+---------------+---------+---------------------+---------------+------------+---------------------+
+| id | user_name | reaction_type | post_id | created_at          | location      | mood_level | comment             |
++----+-----------+---------------+---------+---------------------+---------------+------------+---------------------+
+|  1 | Alice     | like          |     101 | 2025-08-07 10:15:00 | New York      |          8 | Nice post!          |
+|  2 | Bob       | love          |     102 | 2025-08-06 14:20:00 | Los Angeles   |          9 | Awesome!            |
+|  3 | Charlie   | angry         |     101 | 2025-08-05 09:10:00 | Chicago       |          3 | NULL                |
+|  4 | Diana     | wow           |     103 | 2025-08-07 08:30:00 | Miami         |          7 | Interesting point.  |
+|  5 | Ethan     | sad           |     104 | 2025-08-04 16:45:00 | Dallas        |          2 | NULL                |
+|  6 | Fiona     | love          |     102 | 2025-08-07 12:00:00 | Boston        |          6 | Well said.          |
+|  7 | George    | like          |     105 | 2025-08-03 11:25:00 | Seattle       |          5 | NULL                |
+|  8 | Hannah    | like          |     106 | 2025-08-07 15:50:00 | Denver        |          9 | Completely agree!   |
+|  9 | Ian       | angry         |     107 | 2025-08-06 13:15:00 | Phoenix       |          4 | Not okay with this. |
+| 10 | Jane      | sad           |     108 | 2025-08-02 18:40:00 | Atlanta       |          1 | NULL                |
+| 11 | Sam       | like          |     101 | 2025-08-07 10:50:00 | New York      |          8 | NULL                |
+| 12 | Anita     | wow           |     109 | 2025-08-01 20:10:00 | Houston       |          7 | NULL                |
+| 13 | Brian     | love          |     110 | 2025-08-07 09:05:00 | San Francisco |         10 | Fantastic work!     |
+| 14 | Catherine | like          |     111 | 2025-08-07 08:55:00 | New York      |          6 | NULL                |
+| 15 | Daniel    | angry         |     112 | 2025-08-05 17:35:00 | Chicago       |          2 | NULL                |
++----+-----------+---------------+---------+---------------------+---------------+------------+---------------------+
+
+1. To find year:
+select year(created_at) from reaction;
++------------------+
+| year(created_at) |
++------------------+
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
+|             2025 |
++------------------+
+2.To find month:
+ select month(created_at) from reaction;
++-------------------+
+| month(created_at) |
++-------------------+
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
+|                 8 |
++-------------------+
+3.To find date:
+select date(created_at) from reaction;
++------------------+
+| date(created_at) |
++------------------+
+| 2025-08-07       |
+| 2025-08-06       |
+| 2025-08-05       |
+| 2025-08-07       |
+| 2025-08-04       |
+| 2025-08-07       |
+| 2025-08-03       |
+| 2025-08-07       |
+| 2025-08-06       |
+| 2025-08-02       |
+| 2025-08-07       |
+| 2025-08-01       |
+| 2025-08-07       |
+| 2025-08-07       |
+| 2025-08-05       |
+
+3.To find current date:
+ select current_date();
++----------------+
+| current_date() |
++----------------+
+| 2025-11-12     |
++----------------+
+
+4. To find current date and time:
+ select now();
++---------------------+
+| now()               |
++---------------------+
+| 2025-11-12 18:47:13 |
+
+5.To find current year:
+ select year(now());
++-------------+
+| year(now()) |
++-------------+
+|        2025 |
++-------------+
+
+6.To find current month:
+select month(now());
++--------------+
+| month(now()) |
++--------------+
+|           11 |
++--------------+
+7. To find current hour:
+select hour(now());
++-------------+
+| hour(now()) |
++-------------+
+|          18 |
++-------------+
+8.To change the formate of date:
+select date_format(created_at,"%d/%m/%Y") from reaction;
++------------------------------------+
+| date_format(created_at,"%d/%m/%Y") |
++------------------------------------+
+| 07/08/2025                         |
+| 06/08/2025                         |
+| 05/08/2025                         |
+| 07/08/2025                         |
+| 04/08/2025                         |
+| 07/08/2025                         |
+| 03/08/2025                         |
+| 07/08/2025                         |
+| 06/08/2025                         |
+| 02/08/2025                         |
+| 07/08/2025                         |
+| 01/08/2025                         |
+| 07/08/2025                         |
+| 07/08/2025                         |
+| 05/08/2025                         |
++------------------------------------+
+
+Basic Format For Strings
+
+1. String length:
+
+select char_length(user_name) from reaction;
++------------------------+
+| char_length(user_name) |
++------------------------+
+|                      5 |
+|                      3 |
+|                      7 |
+|                      5 |
+|                      5 |
+|                      5 |
+|                      6 |
+|                      6 |
+|                      3 |
+|                      4 |
+|                      3 |
+|                      5 |
+|                      5 |
+|                      9 |
+|                      6 |
++------------------------+
+
+2. String Concatenation:
+
+select concat(user_name,' ','empty') from reaction;
++-------------------------------+
+| concat(user_name,' ','empty') |
++-------------------------------+
+| Alice empty                   |
+| Bob empty                     |
+| Charlie empty                 |
+| Diana empty                   |
+| Ethan empty                   |
+| Fiona empty                   |
+| George empty                  |
+| Hannah empty                  |
+| Ian empty                     |
+| Jane empty                    |
+| Sam empty                     |
+| Anita empty                   |
+| Brian empty                   |
+| Catherine empty               |
+| Daniel empty                  |
++-------------------------------+
+3.Substring:
+ select substr(user_name,2,7) from reaction;
++-----------------------+
+| substr(user_name,2,7) |
++-----------------------+
+| lice                  |
+| ob                    |
+| harlie                |
+| iana                  |
+| than                  |
+| iona                  |
+| eorge                 |
+| annah                 |
+| an                    |
+| ane                   |
+| am                    |
+| nita                  |
+| rian                  |
+| atherin               |
+| aniel                 |
++-----------------------+
+
+4.left and right:
+ select left(user_name,3) from reaction;
++-------------------+
+| left(user_name,3) |
++-------------------+
+| Ali               |
+| Bob               |
+| Cha               |
+| Dia               |
+| Eth               |
+| Fio               |
+| Geo               |
+| Han               |
+| Ian               |
+| Jan               |
+| Sam               |
+| Ani               |
+| Bri               |
+| Cat               |
+| Dan               |
++-------------------+
+
+select right(user_name,4) from reaction;
++--------------------+
+| right(user_name,4) |
++--------------------+
+| lice               |
+| Bob                |
+| rlie               |
+| iana               |
+| than               |
+| iona               |
+| orge               |
+| nnah               |
+| Ian                |
+| Jane               |
+| Sam                |
+| nita               |
+| rian               |
+| rine               |
+| niel               |
++--------------------+
+
+5.Upper case and Lower case:
+
+select upper(user_name) from reaction;
++------------------+
+| upper(user_name) |
++------------------+
+| ALICE            |
+| BOB              |
+| CHARLIE          |
+| DIANA            |
+| ETHAN            |
+| FIONA            |
+| GEORGE           |
+| HANNAH           |
+| IAN              |
+| JANE             |
+| SAM              |
+| ANITA            |
+| BRIAN            |
+| CATHERINE        |
+| DANIEL           |
++------------------+
+
+select lower(user_name) from reaction;
++------------------+
+| lower(user_name) |
++------------------+
+| alice            |
+| bob              |
+| charlie          |
+| diana            |
+| ethan            |
+| fiona            |
+| george           |
+| hannah           |
+| ian              |
+| jane             |
+| sam              |
+| anita            |
+| brian            |
+| catherine        |
+| daniel           |
++------------------+
+6.limit:
+
+ select user_name from reaction limit 2;
++-----------+
+| user_name |
++-----------+
+| Alice     |
+| Bob       |
++-----------+
+
+select * from reaction limit 4;
++----+-----------+---------------+---------+---------------------+-------------+------------+--------------------+
+| id | user_name | reaction_type | post_id | created_at          | location    | mood_level | comment            |
++----+-----------+---------------+---------+---------------------+-------------+------------+--------------------+
+|  1 | Alice     | like          |     101 | 2025-08-07 10:15:00 | New York    |          8 | Nice post!         |
+|  2 | Bob       | love          |     102 | 2025-08-06 14:20:00 | Los Angeles |          9 | Awesome!           |
+|  3 | Charlie   | angry         |     101 | 2025-08-05 09:10:00 | Chicago     |          3 | NULL               |
+|  4 | Diana     | wow           |     103 | 2025-08-07 08:30:00 | Miami       |          7 | Interesting point. |
++----+-----------+---------------+---------+---------------------+-------------+------------+--------------------+
+
+ select user_name from reaction limit 5 offset 3;
++-----------+
+| user_name |
++-----------+
+| Diana     |
+| Ethan     |
+| Fiona     |
+| George    |
+| Hannah    |
++-----------+
+
+
+
+
+
+
+
